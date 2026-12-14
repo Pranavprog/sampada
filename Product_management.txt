@@ -208,7 +208,7 @@ spec:
           ports:
             - containerPort: 80
 
-6) Selenium:
+3) Selenium:
 
 package AFT;
 
@@ -248,7 +248,7 @@ public class ioncudos {
 }
 
 
-7) Webhooks
+4) Webhooks
 
 a) App.java
 
@@ -329,7 +329,7 @@ pipeline {
     }
 }
 
-8) Postman & Docker
+5) Postman & Docker
 
 s1: docker pull anilkumarbh/abh-json:1.0
 docker images
@@ -389,7 +389,7 @@ Tests:
 pm.test("Status 404", () => pm.response.to.have.status(404));
 
 
-10) Automated Docker Image Lifecycle within Jenkins Pipelines
+6) Automated Docker Image Lifecycle within Jenkins Pipelines
 
 app.py
 print("shivani T J")
