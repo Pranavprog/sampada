@@ -142,20 +142,21 @@ a) index.html:
 
 b) Kubernets command
 
-1. docker build -t <imagename> .
-2. docker run -d --name <containername> -p 9092:80 <imagename>
-3. kubectl apply -f deployment.yml
+1. docker build -t kd:v1 .
+2. docker run -d --name kd-container -p 9092:8080 kd:v1
+3. kubectl apply -f Deployment.yml
 4. kubectl get deployments
 5. kubectl get pods
-6. kubectl apply -f service.yml
-7. kubectl scale deployment <imagename> --replicas=5
+6. kubectl apply -f Service.yml
+kubectl get services
+7. kubectl scale deployment kd --replicas=5
 8. kubectl get pods
-9. kubectl scale deployment <imagename> --replicas=2
+9. kubectl scale deployment kd --replicas=2
 10. kubectl get pods
 11. kubectl delete pod <imagename_OF_newly_created_pods>
 12. kubectl get pods
-13. kubectl get endpoints <imagename>
-14. kubectl describe service <imagename>
+13. kubectl get endpoints kd
+14. kubectl describe service kd
 
 c) Dockerfile, Service.yaml, deployment.yaml
 
@@ -177,7 +178,7 @@ spec:
 
   ports:
     - port: 80
-      targetPort: 80
+      targetPort: 8080
       nodePort: 30089
 
 
@@ -203,10 +204,10 @@ spec:
     spec:
       containers:
         - name: kd
-          image: kd
+          image: kd:v1
           imagePullPolicy: Never
           ports:
-            - containerPort: 80
+            - containerPort: 8080
 
 3) Selenium:
 
